@@ -270,3 +270,86 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* BEMORA mascot stage — self-contained layered illustration */
+.bmo-mascot-stage {
+  background:
+    radial-gradient(ellipse at 50% 45%, hsl(174 76% 30% / .18), transparent 58%),
+    linear-gradient(145deg, #071923, #06111b 72%);
+}
+.bmo-mascot-scene {
+  position: relative;
+  display: grid;
+  min-height: 390px;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 900px;
+}
+.bmo-mascot-logo-wrap {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  transform: rotateY(-12deg) rotateX(5deg);
+  animation: bmo-float 5s ease-in-out infinite;
+  filter: drop-shadow(0 26px 22px hsl(174 90% 18% / .34));
+}
+.bmo-mascot-logo {
+  width: min(72vw, 250px);
+  height: auto;
+  overflow: visible;
+}
+.bmo-mascot-platform {
+  position: absolute;
+  z-index: 1;
+  bottom: 13%;
+  width: 56%;
+  height: 34px;
+  border: 1px solid hsl(174 76% 43% / .4);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, hsl(174 76% 43% / .28), hsl(174 76% 43% / .04) 68%, transparent 72%);
+  box-shadow: 0 12px 36px hsl(174 76% 43% / .12);
+  transform: rotateX(65deg);
+}
+.bmo-mascot-orbit {
+  position: absolute;
+  z-index: 0;
+  width: 72%;
+  height: 46%;
+  border: 1px solid hsl(174 76% 43% / .22);
+  border-radius: 50%;
+  transform: rotate(-22deg) rotateX(64deg);
+}
+.bmo-mascot-orbit-two {
+  width: 84%;
+  height: 58%;
+  border-color: hsl(330 74% 58% / .18);
+  transform: rotate(35deg) rotateX(66deg);
+}
+.bmo-mascot-spark {
+  position: absolute;
+  z-index: 2;
+  color: #ff796e;
+  font-size: 1.7rem;
+  text-shadow: 0 0 18px hsl(330 74% 58% / .35);
+  animation: bmo-sparkle 3.2s ease-in-out infinite;
+}
+.bmo-spark-a { top: 18%; left: 22%; }
+.bmo-spark-b { top: 28%; right: 19%; color: #65f4d2; animation-delay: .8s; }
+.bmo-spark-c { bottom: 26%; right: 24%; color: #65f4d2; animation-delay: 1.4s; }
+@keyframes bmo-float {
+  0%, 100% { transform: translateY(0) rotateY(-12deg) rotateX(5deg); }
+  50% { transform: translateY(-12px) rotateY(8deg) rotateX(2deg); }
+}
+@keyframes bmo-sparkle {
+  0%, 100% { opacity: .35; transform: scale(.8) rotate(-8deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(10deg); }
+}
+@media (max-width: 640px) {
+  .bmo-mascot-scene { min-height: 310px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bmo-mascot-logo-wrap, .bmo-mascot-spark { animation: none; }
+}
