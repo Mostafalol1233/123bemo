@@ -3,9 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useTranslations } from "@/components/LanguageToggle";
-
-const bmoModelEmbed =
-  "https://sketchfab.com/models/7604ab1a89d54f6a8692341d2f475d68/embed?autostart=1&ui_infos=0&ui_controls=1&ui_hint=0&transparent=1";
+import { RobotLogo } from "./RobotLogo";
 
 export function HeroSection() {
   const [videoOpen, setVideoOpen] = useState(false);
@@ -84,39 +82,24 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12 }}
         >
-          <div className="hero-model-stage">
+          <div className="hero-model-stage bmo-mascot-stage">
             <div className="hero-model-topline">
-              <span>BMO / 3D MODEL</span>
-              <span>Drag to rotate</span>
+              <span>BEMORA / PLAYER ONE</span>
+              <span>Ready to play</span>
             </div>
-
-            <iframe
-              className="hero-model-frame"
-              title="Interactive 3D BMO model by Kuroi"
-              src={bmoModelEmbed}
-              loading="lazy"
-              allow="autoplay; fullscreen; xr-spatial-tracking"
-              allowFullScreen
-            />
-
+            <div className="bmo-mascot-scene" aria-label="BEMORA's original game-console mascot">
+              <div className="bmo-mascot-orbit bmo-mascot-orbit-one" />
+              <div className="bmo-mascot-orbit bmo-mascot-orbit-two" />
+              <div className="bmo-mascot-platform" />
+              <div className="bmo-mascot-logo-wrap">
+                <RobotLogo size={250} className="bmo-mascot-logo" />
+              </div>
+              <span className="bmo-mascot-spark bmo-spark-a">✦</span>
+              <span className="bmo-mascot-spark bmo-spark-b">✧</span>
+              <span className="bmo-mascot-spark bmo-spark-c">+</span>
+            </div>
             <div className="hero-model-credit">
-              3D fan model by{" "}
-              <a
-                href="https://sketchfab.com/3d-models/adventure-time-bmo-7604ab1a89d54f6a8692341d2f475d68"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Kuroi on Sketchfab
-              </a>
-              {" · "}
-              <a
-                href="https://creativecommons.org/licenses/by/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                CC Attribution
-              </a>
-              . Fan-made asset; not affiliated with the original rights holder.
+              Original BEMORA mascot artwork · Built into the site · No third-party 3D viewer or external model dependency
             </div>
           </div>
 
