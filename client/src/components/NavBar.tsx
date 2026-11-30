@@ -1,19 +1,31 @@
 import { useState } from "react";
+import { Link } from "wouter";
+import { RobotLogo } from "@/components/RobotLogo";
 import { LanguageToggle, useTranslations } from "@/components/LanguageToggle";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { RobotLogo } from "@/components/RobotLogo";
+import { useMediaQuery } from "@/hooks/use-mobile";
 
 export function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
+  const isMobile = useMediaQuery("(max-width: 768px)");
   const t = useTranslations();
 
+  const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
-  const scrollToSection = (sectionId: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    closeMenu();
+
+  const scrollToSection = (sectionId: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      closeMenu();
+    }
   };
 
   const navItems = [
@@ -25,20 +37,20 @@ export function NavBar() {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#07191e]/80 shadow-[0_8px_30px_rgba(0,0,0,.12)] backdrop-blur-2xl">
-      <nav className="container mx-auto flex h-[76px] items-center justify-between px-5 lg:px-8">
-        <a href="#home" onClick={scrollToSection("home")} className="group flex items-center gap-2.5" aria-label="BEMORA home">
-          <RobotLogo size={43} className="transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105" />
-          <span className="font-heading text-[1.35rem] font-bold tracking-[.13em] text-foreground">BEMORA<span className="text-primary">.</span></span>
-        </a>
+    <header className="fixed w-full z-50 bg-background bg-opacity-90 backdrop-blur-sm">
+      <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="flex items-center space-x-2">
+          <RobotLogo size={40} className="text-primary" />
+          <h1 className="text-2xl font-heading text-secondary font-bold">BEMORA</h1>
+        </div>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden md:flex items-center space-x-6">
           {navItems.map((item) => (
             <a
-              key={item.href}
+              key={item.name}
               href={item.href}
               onClick={scrollToSection(item.href.substring(1))}
-              className="nav-item text-sm font-medium"
+              className="nav-item font-medium hover:text-primary transition-colors"
             >
               {item.name}
             </a>
@@ -46,15 +58,13 @@ export function NavBar() {
           <LanguageToggle />
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="md:hidden flex items-center gap-2">
           <LanguageToggle />
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label={isOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={isOpen}
-            onClick={() => setIsOpen((open) => !open)}
-            className="rounded-xl border-white/10 bg-white/[0.04] text-foreground hover:border-primary/40 hover:bg-primary/10"
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={toggleMenu} 
+            className="text-primary focus:outline-none"
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
@@ -67,16 +77,16 @@ export function NavBar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: .22 }}
-            className="overflow-hidden border-t border-white/[0.06] bg-[#0a2026]/98 backdrop-blur-xl md:hidden"
+            transition={{ duration: 0.3 }}
+            className={cn("md:hidden bg-muted overflow-hidden")}
           >
-            <div className="container mx-auto grid gap-1 px-5 py-4">
+            <div className="px-4 py-2 space-y-3">
               {navItems.map((item) => (
                 <a
-                  key={item.href}
+                  key={item.name}
                   href={item.href}
                   onClick={scrollToSection(item.href.substring(1))}
-                  className="rounded-xl px-4 py-3 text-center text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                  className="block py-2 text-center hover:bg-background hover:text-primary rounded transition-colors"
                 >
                   {item.name}
                 </a>
