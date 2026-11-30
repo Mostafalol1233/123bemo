@@ -4,7 +4,10 @@
   "builds": [
     {
       "src": "server/index.ts",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "maxDuration": 30
+      }
     },
     {
       "src": "client/**/*",
@@ -39,11 +42,6 @@
   "env": {
     "NODE_ENV": "production",
     "DATABASE_URL": "@database_url"
-  },
-  "functions": {
-    "server/index.ts": {
-      "maxDuration": 30
-    }
   },
   "headers": [
     {
