@@ -10,6 +10,8 @@ const BmoAdventureGame = lazy(() => import("./BmoAdventureGame").then((module) =
 const BmoRpgGame = lazy(() => import("./BmoRpgGame").then((module) => ({ default: module.BmoRpgGame })));
 const BmoTicTacToeGame = lazy(() => import("./BmoTicTacToeGame").then((module) => ({ default: module.BmoTicTacToeGame })));
 const BmoMazeGameNew = lazy(() => import("./BmoMazeGameNew"));
+const MemoryMatchGame = lazy(() => import("./MemoryMatchGame").then((module) => ({ default: module.MemoryMatchGame })));
+const ReactionRushGame = lazy(() => import("./ReactionRushGame").then((module) => ({ default: module.ReactionRushGame })));
 
 const gameTabs = [
   { value: "quiz-game", full: "BEMORA Quiz", short: "Quiz" },
@@ -18,6 +20,8 @@ const gameTabs = [
   { value: "rpg-game", full: "BMO RPG", short: "RPG" },
   { value: "tictactoe-game", full: "BMO X.O", short: "X.O" },
   { value: "maze-game", full: "BMO Maze", short: "Maze" },
+  { value: "memory-game", full: "Memory Match", short: "Memory" },
+  { value: "reaction-game", full: "Reaction Rush", short: "Reflex" },
 ];
 
 function GameLoading() {
@@ -64,7 +68,7 @@ export function GamesSection() {
           className="mx-auto max-w-5xl"
         >
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 rounded-xl border border-border bg-background/80 p-1.5 sm:grid-cols-3 lg:grid-cols-6">
+            <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 rounded-xl border border-border bg-background/80 p-1.5 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8">
               {gameTabs.map((game) => (
                 <TabsTrigger key={game.value} value={game.value} className={tabClass}>
                   <span className="hidden xl:inline">{game.full}</span>
@@ -130,6 +134,26 @@ export function GamesSection() {
                   Escape through 10 mazes with time limits. Find the exit to earn points.
                 </p>
                 <Suspense fallback={<GameLoading />}><BmoMazeGameNew /></Suspense>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="memory-game" className="mt-0">
+              <div className="bmo-game-panel text-center">
+                <h3 className="mb-3 text-xl font-heading">Memory Match</h3>
+                <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+                  Flip the cards, remember the symbols, and match all six pairs with as few moves as possible.
+                </p>
+                <Suspense fallback={<GameLoading />}><MemoryMatchGame /></Suspense>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="reaction-game" className="mt-0">
+              <div className="bmo-game-panel text-center">
+                <h3 className="mb-3 text-xl font-heading">Reaction Rush</h3>
+                <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+                  Wait for the green signal, then tap as quickly as you can. Beat your personal best.
+                </p>
+                <Suspense fallback={<GameLoading />}><ReactionRushGame /></Suspense>
               </div>
             </TabsContent>
           </Tabs>
