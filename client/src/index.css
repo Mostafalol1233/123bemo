@@ -1,120 +1,210 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --background: 195 46% 6%;
-  --foreground: 180 20% 95%;
-  --muted: 195 34% 10%;
-  --muted-foreground: 190 13% 66%;
-  --popover: 195 38% 9%;
-  --popover-foreground: 180 20% 95%;
-  --card: 195 35% 9%;
-  --card-foreground: 180 20% 95%;
-  --border: 190 24% 19%;
-  --input: 190 24% 19%;
-  --primary: 172 63% 55%;
-  --primary-foreground: 195 46% 7%;
-  --secondary: 351 82% 72%;
-  --secondary-foreground: 195 46% 7%;
-  --accent: 190 30% 15%;
-  --accent-foreground: 180 20% 95%;
-  --destructive: 0 68% 54%;
-  --destructive-foreground: 0 0% 100%;
-  --ring: 172 63% 55%;
-  --font-heading: 'Space Grotesk', sans-serif;
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 181 90% 45%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 336 80% 58%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 240 4.9% 83.9%;
+
+  --font-heading: 'Audiowide', cursive;
   --font-body: 'Inter', sans-serif;
-  --font-mono: 'SFMono-Regular', Consolas, monospace;
-  --radius: 1rem;
+  --font-mono: 'Roboto Mono', monospace;
+  
+  --radius: 0.5rem;
 }
 
 @layer base {
-  * { @apply border-border; }
-  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  * {
+    @apply border-border;
+  }
+
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    font-family: var(--font-body);
-    background:
-      radial-gradient(ellipse at 15% 0%, rgba(62, 194, 177, .10), transparent 34rem),
-      radial-gradient(ellipse at 95% 18%, rgba(255, 143, 160, .07), transparent 30rem),
-      hsl(var(--background));
-    min-width: 320px;
+    background-color: hsl(224, 33%, 7%);
     overflow-x: hidden;
     margin: 0;
+    padding: 0;
   }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    letter-spacing: -0.035em;
   }
-  ::selection { background: hsl(var(--primary) / .28); color: white; }
-  :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
-  ::-webkit-scrollbar { width: 9px; }
-  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
-  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 99px; }
-  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / .7); }
-  * { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) hsl(var(--background)); }
+
+  .grid-pattern {
+    background-image: radial-gradient(rgba(12, 219, 219, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+
+  /* Scrollbar customization */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(240, 5%, 13%);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(181, 90%, 45%);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(336, 80%, 58%);
+  }
+  
+  /* Custom scrollbar for Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(181, 90%, 45%) hsl(240, 5%, 13%);
+  }
 }
 
 @layer components {
-  .grid-pattern {
-    background-image:
-      linear-gradient(rgba(148, 190, 190, .025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 190, 190, .025) 1px, transparent 1px);
-    background-size: 52px 52px;
-    background-position: center top;
+  .nav-item {
+    position: relative;
   }
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(110deg, hsl(var(--primary)), #b2f0df 58%, hsl(var(--secondary)));
-  }
-  .nav-item { position: relative; color: hsl(var(--muted-foreground)); transition: color .2s ease; }
-  .nav-item:hover { color: hsl(var(--foreground)); }
+  
   .nav-item:after {
     content: '';
     position: absolute;
-    bottom: -9px;
+    bottom: -5px;
     left: 0;
     width: 0;
     height: 2px;
-    border-radius: 99px;
-    background: hsl(var(--primary));
-    transition: width .22s ease;
+    @apply bg-primary;
+    transition: width 0.3s ease;
   }
-  .nav-item:hover:after { width: 100%; }
+  
+  .nav-item:hover:after {
+    width: 100%;
+  }
+  
   .content-card {
-    border: 1px solid hsl(var(--border) / .75);
-    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
+  
   .content-card:hover {
-    transform: translateY(-4px);
-    border-color: hsl(var(--primary) / .55);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, .24);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(12, 219, 219, 0.3);
   }
-  .social-icon { transition: transform .2s ease, color .2s ease, background .2s ease; }
-  .social-icon:hover { transform: translateY(-3px); color: hsl(var(--primary)); }
+  
+  .social-icon {
+    transition: all 0.3s ease;
+  }
+  
+  .social-icon:hover {
+    transform: translateY(-5px);
+  }
+  
+  .social-glow:hover {
+    box-shadow: 0 0 15px rgba(12, 219, 219, 0.7);
+  }
 }
 
 @layer utilities {
-  .animate-float { animation: float 5s ease-in-out infinite; }
-  .animate-glow { animation: glow 3s ease-in-out infinite; }
-  .shine-effect { position: relative; overflow: hidden; }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+  
+  .shine-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  
   .shine-effect::after {
     content: '';
     position: absolute;
-    inset: -120% auto -120% -40%;
-    width: 24%;
-    transform: rotate(24deg);
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
-    animation: shine 5s ease-in-out infinite;
-    pointer-events: none;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(30deg);
+    background: linear-gradient(
+      to right, 
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: shine 4s infinite;
   }
-  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  @keyframes glow { 0%, 100% { filter: drop-shadow(0 12px 24px rgba(69, 211, 190, .12)); } 50% { filter: drop-shadow(0 18px 34px rgba(69, 211, 190, .25)); } }
-  @keyframes shine { 0%, 65% { left: -40%; } 90%, 100% { left: 130%; } }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  
+  /* Game area styles */
+  .game-robot {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  
+  .game-robot:hover {
+    transform: scale(1.1);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(12, 219, 219, 0.7), 0 0 10px rgba(12, 219, 219, 0.7); }
+    50% { box-shadow: 0 0 20px rgba(12, 219, 219, 0.9), 0 0 30px rgba(12, 219, 219, 0.7); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 5px 2px rgba(255, 87, 147, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 15px 5px rgba(255, 87, 147, 0.7);
+    }
+  }
+  
+  @keyframes shine {
+    0% {
+      left: -100%;
+    }
+    20%, 100% {
+      left: 100%;
+    }
   }
 }
