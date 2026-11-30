@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Gamepad2, Brain, Swords, MonitorPlay, Joystick, Grid3X3, Map, X } from "lucide-react";
+import { Menu, Brain, Swords, MonitorPlay, Joystick, Grid3X3, Map, Timer, Copy } from "lucide-react";
 
 interface MobileGameMenuProps {
   onGameSelect: (gameId: string) => void;
@@ -13,13 +13,14 @@ export function MobileGameMenu({ onGameSelect, activeGame }: MobileGameMenuProps
   const [isOpen, setIsOpen] = useState(false);
 
   const games = [
-    { id: "catch-game", name: "Catch BEMORA", icon: Gamepad2, color: "text-blue-500" },
     { id: "quiz-game", name: "BEMORA Quiz", icon: Brain, color: "text-purple-500" },
     { id: "battle-game", name: "Knowledge Battle", icon: Swords, color: "text-orange-500" },
     { id: "bmo-game", name: "BMO Adventure", icon: MonitorPlay, color: "text-cyan-500" },
     { id: "rpg-game", name: "BMO RPG", icon: Joystick, color: "text-green-500" },
     { id: "tictactoe-game", name: "BMO X.O", icon: Grid3X3, color: "text-pink-500" },
     { id: "maze-game", name: "BMO Maze", icon: Map, color: "text-indigo-500" },
+    { id: "memory-game", name: "Memory Match", icon: Copy, color: "text-teal-500" },
+    { id: "reaction-game", name: "Reaction Rush", icon: Timer, color: "text-rose-500" },
   ];
 
   const handleGameSelect = (gameId: string) => {
@@ -71,7 +72,7 @@ export function MobileGameMenu({ onGameSelect, activeGame }: MobileGameMenuProps
 
           <div className="mt-8 p-4 bg-muted/50 rounded-lg">
             <p className="text-sm text-muted-foreground text-center">
-              Quick access to all 7 games. Tap any game to start playing!
+              Quick access to all 8 games. Pick a challenge and play!
             </p>
           </div>
         </SheetContent>
