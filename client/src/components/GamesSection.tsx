@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MobileGameMenu } from "./MobileGameMenu";
 import { DifficultySelector } from "./DifficultySelector";
-import { QuizGame } from "./QuizGame";
-import { BattleGame } from "./BattleGame";
-import { BmoAdventureGame } from "./BmoAdventureGame";
-import { BmoRpgGame } from "./BmoRpgGame";
-import { BmoTicTacToeGame } from "./BmoTicTacToeGame";
-import BmoMazeGameNew from "./BmoMazeGameNew";
+
+const QuizGame = lazy(() => import("./QuizGame").then((module) => ({ default: module.QuizGame })));
+const BattleGame = lazy(() => import("./BattleGame").then((module) => ({ default: module.BattleGame })));
+const BmoAdventureGame = lazy(() => import("./BmoAdventureGame").then((module) => ({ default: module.BmoAdventureGame })));
+const BmoRpgGame = lazy(() => import("./BmoRpgGame").then((module) => ({ default: module.BmoRpgGame })));
+const BmoTicTacToeGame = lazy(() => import("./BmoTicTacToeGame").then((module) => ({ default: module.BmoTicTacToeGame })));
+const BmoMazeGameNew = lazy(() => import("./BmoMazeGameNew"));
 
 const gameTabs = [
   { value: "quiz-game", full: "BEMORA Quiz", short: "Quiz" },
@@ -18,6 +19,16 @@ const gameTabs = [
   { value: "tictactoe-game", full: "BMO X.O", short: "X.O" },
   { value: "maze-game", full: "BMO Maze", short: "Maze" },
 ];
+
+function GameLoading() {
+  return (
+    <div className="bmo-game-panel flex min-h-64 items-center justify-center" role="status" aria-live="polite">
+      <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+        Loading game…
+      </span>
+    </div>
+  );
+}
 
 export function GamesSection() {
   const [activeTab, setActiveTab] = useState("quiz-game");
@@ -68,7 +79,7 @@ export function GamesSection() {
                 <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                   Test your knowledge about BEMORA and Adventure Time. Answer correctly and show how big of a fan you are.
                 </p>
-                <QuizGame />
+                <Suspense fallback={<GameLoading />}><QuizGame /></Suspense>
               </div>
             </TabsContent>
 
@@ -78,7 +89,7 @@ export function GamesSection() {
                 <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                   Challenge the AI in a battle of knowledge. Answer faster and more accurately to win.
                 </p>
-                <BattleGame />
+                <Suspense fallback={<GameLoading />}><BattleGame /></Suspense>
               </div>
             </TabsContent>
 
@@ -88,7 +99,7 @@ export function GamesSection() {
                 <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                   Help Fionna and Cake fight evil programs inside BMO's system.
                 </p>
-                <BmoAdventureGame />
+                <Suspense fallback={<GameLoading />}><BmoAdventureGame /></Suspense>
               </div>
             </TabsContent>
 
@@ -98,7 +109,7 @@ export function GamesSection() {
                 <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                   Enter BMO's memory banks, explore, battle enemies, and collect items.
                 </p>
-                <BmoRpgGame />
+                <Suspense fallback={<GameLoading />}><BmoRpgGame /></Suspense>
               </div>
             </TabsContent>
 
@@ -108,7 +119,7 @@ export function GamesSection() {
                 <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                   Play Tic-Tac-Toe on BMO's screen against a friend or BMO's AI.
                 </p>
-                <BmoTicTacToeGame />
+                <Suspense fallback={<GameLoading />}><BmoTicTacToeGame /></Suspense>
               </div>
             </TabsContent>
 
@@ -118,7 +129,7 @@ export function GamesSection() {
                 <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                   Escape through 10 mazes with time limits. Find the exit to earn points.
                 </p>
-                <BmoMazeGameNew />
+                <Suspense fallback={<GameLoading />}><BmoMazeGameNew /></Suspense>
               </div>
             </TabsContent>
           </Tabs>
