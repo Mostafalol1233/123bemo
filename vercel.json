@@ -39,10 +39,6 @@
       "dest": "/client/index.html"
     }
   ],
-  "env": {
-    "NODE_ENV": "production",
-    "DATABASE_URL": "@database_url"
-  },
   "headers": [
     {
       "source": "/(.*)",
