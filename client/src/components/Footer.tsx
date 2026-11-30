@@ -1,5 +1,6 @@
 import { FaXTwitter, FaFacebookF, FaWhatsapp, FaYoutube } from "react-icons/fa6";
 import { useTranslations } from "@/components/LanguageToggle";
+import { RobotLogo } from "./RobotLogo";
 
 export function Footer() {
   const t = useTranslations();
@@ -32,7 +33,7 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <a href="#home" onClick={scrollToSection("home")} className="w-fit">
-            <span className="font-heading text-2xl tracking-[0.08em] text-primary">BEMORA</span>
+            <RobotLogo variant="wordmark" size={34} />
             <span className="mt-1 block font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground">
               digital playground
             </span>
