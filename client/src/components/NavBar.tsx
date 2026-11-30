@@ -2,6 +2,7 @@ import { useState } from "react";
 import { LanguageToggle, useTranslations } from "@/components/LanguageToggle";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { RobotLogo } from "./RobotLogo";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function NavBar() {
@@ -36,9 +37,7 @@ export function NavBar() {
           className="group flex items-center gap-3"
           aria-label="BEMORA home"
         >
-          <span className="font-heading text-xl tracking-[0.08em] text-primary transition-colors group-hover:text-foreground sm:text-2xl">
-            BEMORA
-          </span>
+          <RobotLogo variant="wordmark" size={39} className="transition-transform group-hover:scale-[1.02]" />
           <span className="hidden border-l border-border pl-3 font-mono text-[0.58rem] uppercase leading-tight tracking-[0.14em] text-muted-foreground lg:block">
             digital<br />playground
           </span>
