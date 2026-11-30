@@ -3,14 +3,7 @@
   "name": "bemora",
   "builds": [
     {
-      "src": "server/index.ts",
-      "use": "@vercel/node",
-      "config": {
-        "maxDuration": 30
-      }
-    },
-    {
-      "src": "client/**/*",
+      "src": "package.json",
       "use": "@vercel/static-build",
       "config": {
         "distDir": "dist/public"
@@ -19,24 +12,12 @@
   ],
   "routes": [
     {
-      "src": "/api/(.*)",
-      "dest": "/server/index.ts"
-    },
-    {
-      "src": "/robots.txt",
-      "dest": "/client/public/robots.txt"
-    },
-    {
-      "src": "/sitemap.xml",
-      "dest": "/client/public/sitemap.xml"
-    },
-    {
-      "src": "/favicon.jpg",
-      "dest": "/client/public/favicon.jpg"
+      "src": "/(.*)",
+      "dest": "/$1"
     },
     {
       "src": "/(.*)",
-      "dest": "/client/index.html"
+      "dest": "/index.html"
     }
   ],
   "headers": [
