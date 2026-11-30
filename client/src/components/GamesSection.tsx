@@ -22,7 +22,7 @@ const gameTabs = [
 
 function GameLoading() {
   return (
-    <div className="bmo-game-panel flex min-h-64 items-center justify-center" role="status" aria-live="polite">
+    <div className="flex min-h-48 items-center justify-center" role="status" aria-live="polite">
       <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
         Loading game…
       </span>
